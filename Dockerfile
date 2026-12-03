@@ -7,9 +7,9 @@ FROM alpine:${ALPINE_VERSION} AS builder
 # Docker automatically provides TARGETARCH (amd64, arm64, arm/v7, etc.)
 ARG TARGETARCH
 
-ARG UNBOUND_VERSION="1.23.1"
-ARG ADGUARD_VERSION="v0.107.79"
-ARG VALKEY_VERSION="9.1.2"
+ARG UNBOUND_VERSION="1.26.2"
+ARG ADGUARD_VERSION="v1.0.0"
+ARG VALKEY_VERSION="9.1.4"
 
 RUN apk update && \
     apk add --no-cache \
@@ -105,7 +105,7 @@ RUN chmod +x ${ENTRYPOINT_PATH}
 # The daemon and its utilities come from one verified tarball build. The
 # distro unbound package is left out on purpose: it would install a second
 # unbound build, with a checkconf from a different release than the daemon
-# (apk ships 1.25.2 while this build is 1.23.1). The runtime libraries
+# (apk ships 1.25.2 while this build is 1.26.2). The runtime libraries
 # libevent and hiredis are installed directly.
 COPY --from=builder /usr/local/sbin/unbound /usr/local/sbin/unbound
 COPY --from=builder /usr/local/sbin/unbound-checkconf /usr/local/sbin/unbound-checkconf

@@ -175,8 +175,8 @@ make rebuild   # without cache
 
 # Override component versions
 docker build \
-  --build-arg UNBOUND_VERSION=1.23.1 \
-  --build-arg ADGUARD_VERSION=v0.107.79 \
+  --build-arg UNBOUND_VERSION=1.26.2 \
+  --build-arg ADGUARD_VERSION=v1.0.0 \
   -t dns-stack:custom .
 ```
 
